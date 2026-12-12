@@ -209,7 +209,7 @@
 	</app>
 	<app>
 		<name>AutoReboot</name>
-		<version>1.0.6</version>
+		<version>1.2.0</version>
 		<folder>autoReboot</folder>
 		<description>Iedere 2 dagen s nachts een automatische restart om 3 uur</description>
 		<author>oepi-loepi, Toonz</author>
@@ -469,7 +469,7 @@
 	</app>
 	<app>
 		<name>Afvalkalender</name>
-		<version>5.5</version>
+		<version>5.5.2</version>
 		<folder>wastecollection</folder>
 		<description>Toont afval ophaaldagen van verschillende afval ophaalbedrijven</description>
 		<author>Toonz</author>
@@ -703,7 +703,7 @@
 	</app>
 	<app>
 		<name>Boilerstatus</name>
-		<version>1.0.9</version>
+		<version>1.1.1</version>
 		<folder>boilerstatus</folder>
 		<description>Toont actuele CV ketel parameters</description>
 		<author>Toonz,Marcelr</author>
