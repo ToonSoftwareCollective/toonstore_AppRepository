@@ -1,0 +1,40 @@
+name: Open pull request
+
+# Opens a pull request against `main` for every branch that starts with pr/.
+# Title and description come from the last commit. The pull request still needs
+# an approval before it can be merged.
+
+on:
+  push:
+    branches:
+      - "pr/**"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  open-pull-request:
+    # deleting a branch is a push event too
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v5
+
+      - name: Open pull request
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          OPEN=$(gh pr list --base main --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$OPEN" ]; then
+            echo "Pull request #$OPEN is already open"
+            exit 0
+          fi
+          git log -1 --format=%b > "$RUNNER_TEMP/body.txt"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "$(git log -1 --format=%s)" \
+            --body-file "$RUNNER_TEMP/body.txt"
