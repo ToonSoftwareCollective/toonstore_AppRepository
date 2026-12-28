@@ -225,7 +225,7 @@
 		<version>1.4.18</version>
 		<folder>solarPanel</folder>
 		<description>Bekijk de opbrengst van je zonnepanelen. Niet installeren als je ZonOpToon, via hardware hebt.</description>
-		<author>oepi-loepi, WickedMastedr</author>
+		<author>oepi-loepi, WickedMaster</author>
 		<skipautoupdate>no</skipautoupdate>
 		<screenshots>7</screenshots>
 		<firmwareminimum>5.0.00</firmwareminimum>
